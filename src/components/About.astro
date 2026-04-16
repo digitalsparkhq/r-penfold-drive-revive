@@ -1,0 +1,179 @@
+---
+const aboutImage = 'https://images.unsplash.com/photo-1503387762-592deb58ef4e?q=80&w=1920&auto=format&fit=crop'; // Architectural/Groundworks planning shot
+
+const icons = {
+  check: `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>`
+};
+---
+
+<section id="about" class="py-24 md:py-32 bg-white relative z-10 overflow-hidden">
+  <div class="max-w-7xl mx-auto px-4 md:px-8">
+    
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center mb-20">
+      
+      <div class="relative fade-up-element">
+        <div class="absolute -inset-4 bg-slate-100 z-0 transform -skew-y-2"></div>
+        <img 
+          src={aboutImage} 
+          alt="Warrens Groundworks Site Operations" 
+          class="relative z-10 w-full h-auto object-cover border-l-8 border-brand-accent shadow-2xl grayscale hover:grayscale-0 transition-all duration-700"
+        />
+        <div class="absolute -bottom-6 -right-6 bg-brand-deep text-white p-6 shadow-xl z-20 flex flex-col items-center justify-center border-b-4 border-brand-accent hidden md:flex">
+          <span class="text-4xl font-black text-brand-accent leading-none">15<span class="text-2xl">+</span></span>
+          <span class="text-xs font-bold uppercase tracking-widest mt-1">Years Built</span>
+        </div>
+      </div>
+
+      <div class="fade-up-element delay-100">
+        <h2 class="text-sm font-black uppercase tracking-[0.2em] text-brand-accent mb-2">About Warrens Groundworks</h2>
+        <h3 class="text-4xl md:text-5xl font-black text-brand-deep uppercase tracking-tighter mb-6 leading-tight">
+          Built on <br/>Solid Ground.
+        </h3>
+        <p class="text-slate-500 font-medium text-lg leading-relaxed mb-6">
+          Based in Henlow and spearheaded by Paul Warren, we are a premier groundworks and aggregate supply specialist. We built our reputation on doing exactly what we say we’ll do: delivering precision groundwork, on time, and at a fair price.
+        </p>
+        <p class="text-slate-500 font-medium text-lg leading-relaxed mb-8">
+          Whether you need a full residential foundation package, rapid muck away, or an expert operator for tight-access digger hire, we bring the machinery, the manpower, and the expertise to cover all of Bedfordshire, Hertfordshire, and Cambridgeshire.
+        </p>
+        
+        <ul class="space-y-4 font-bold text-brand-deep mb-10">
+          <li class="flex items-center gap-3"><span class="text-brand-accent"><Fragment set:html={icons.check} /></span> Local Authority Approved Contractor</li>
+          <li class="flex items-center gap-3"><span class="text-brand-accent"><Fragment set:html={icons.check} /></span> Fully Insured & Highly Ticketed Operators</li>
+          <li class="flex items-center gap-3"><span class="text-brand-accent"><Fragment set:html={icons.check} /></span> Transparent, Fair Pricing Structures</li>
+        </ul>
+
+        <button class="about-quote-btn bg-brand-deep text-white px-10 py-5 font-black uppercase text-sm tracking-[0.2em] hover:bg-brand-accent transition-all shadow-[6px_6px_0px_rgba(0,0,0,0.1)] cursor-pointer">
+          Discuss Your Project
+        </button>
+      </div>
+
+    </div>
+
+    <div id="stats-section" class="bg-brand-deep text-white p-10 md:p-16 shadow-2xl border-t-4 border-brand-accent fade-up-element delay-200">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center divide-x divide-white/10">
+        
+        <div class="flex flex-col items-center">
+          <div class="text-4xl md:text-5xl font-black text-brand-accent mb-2 flex">
+            <span class="stat-number" data-target="15">1</span><span class="text-white">+</span>
+          </div>
+          <span class="text-xs md:text-sm font-bold uppercase tracking-widest text-slate-400">Years Experience</span>
+        </div>
+
+        <div class="flex flex-col items-center">
+          <div class="text-4xl md:text-5xl font-black text-brand-accent mb-2 flex">
+            <span class="stat-number" data-target="350">1</span><span class="text-white">+</span>
+          </div>
+          <span class="text-xs md:text-sm font-bold uppercase tracking-widest text-slate-400">Projects Completed</span>
+        </div>
+
+        <div class="flex flex-col items-center">
+          <div class="text-4xl md:text-5xl font-black text-brand-accent mb-2 flex">
+            <span class="stat-number" data-target="5000">1</span><span class="text-white">+</span>
+          </div>
+          <span class="text-xs md:text-sm font-bold uppercase tracking-widest text-slate-400">Tonnes Muck Away</span>
+        </div>
+
+        <div class="flex flex-col items-center">
+          <div class="text-4xl md:text-5xl font-black text-brand-accent mb-2 flex">
+            <span class="stat-number" data-target="100">1</span><span class="text-white">%</span>
+          </div>
+          <span class="text-xs md:text-sm font-bold uppercase tracking-widest text-slate-400">Client Satisfaction</span>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<style>
+  /* Reuse our scroll animation logic */
+  .fade-up-element {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s cubic-bezier(0.25, 1, 0.5, 1), transform 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+  }
+  .fade-up-element.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .delay-100 { transition-delay: 150ms; }
+  .delay-200 { transition-delay: 300ms; }
+</style>
+
+<script>
+  // 1. SCROLL FADE-UP ANIMATION OBSERVER
+  const observerOptions = {
+    root: null,
+    rootMargin: '0px',
+    threshold: 0.15
+  };
+
+  const fadeObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+      }
+    });
+  }, observerOptions);
+
+  document.querySelectorAll('#about .fade-up-element').forEach((el) => {
+    fadeObserver.observe(el);
+  });
+
+  // 2. NUMBER COUNTING ANIMATION (TS-SAFE)
+  const statsSection = document.getElementById('stats-section');
+  const statNumbers = document.querySelectorAll('.stat-number');
+  let animated = false; 
+
+  const animateNumbers = () => {
+    statNumbers.forEach(stat => {
+      // Cast to HTMLElement to access innerText and getAttribute safely
+      const el = stat as HTMLElement;
+      const targetAttr = el.getAttribute('data-target');
+      
+      if (!targetAttr) return; // Guard clause if attribute is missing
+
+      const target = parseInt(targetAttr);
+      const duration = 2000; 
+      const increment = target / (duration / 16); 
+      
+      let current = 1;
+
+      const updateCounter = () => {
+        current += increment;
+        if (current < target) {
+          el.innerText = Math.ceil(current).toString();
+          requestAnimationFrame(updateCounter);
+        } else {
+          el.innerText = target.toString();
+        }
+      };
+      
+      updateCounter();
+    });
+  };
+
+  if (statsSection) {
+    const statsObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting && !animated) {
+          animated = true;
+          animateNumbers();
+        }
+      });
+    }, { threshold: 0.5 });
+
+    statsObserver.observe(statsSection);
+  }
+
+  // 3. QUOTE BUTTON LOGIC (TS-SAFE)
+  const quoteBtn = document.querySelector('.about-quote-btn');
+  quoteBtn?.addEventListener('click', () => {
+    const modal = document.getElementById('quoteModal');
+    if (modal) {
+      modal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+  });
+</script>

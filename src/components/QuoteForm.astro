@@ -1,0 +1,81 @@
+<div id="quoteModal" class="fixed inset-0 bg-brand-deep/90 backdrop-blur-sm z-[100] hidden flex items-center justify-center p-4">
+  <div id="modalBackdrop" class="absolute inset-0 cursor-pointer"></div>
+  
+  <div class="relative z-10 bg-white w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-none shadow-2xl border-4 border-brand-deep">
+    <div class="p-5 md:p-6 bg-brand-deep text-white flex justify-between items-center">
+      <h2 class="text-lg md:text-xl font-black uppercase tracking-tighter italic">Project Enquiry Engine</h2>
+      <button id="closeQuoteBtn" class="text-3xl hover:text-brand-accent transition-colors cursor-pointer">&times;</button>
+    </div>
+    
+    <form class="p-6 md:p-8 grid grid-cols-1 md:grid-cols-2 gap-5">
+      <input type="text" placeholder="First Name" class="border-b-2 border-slate-200 p-3 focus:border-brand-accent outline-none font-bold text-sm" required />
+      <input type="text" placeholder="Last Name" class="border-b-2 border-slate-200 p-3 focus:border-brand-accent outline-none font-bold text-sm" required />
+      
+      <input type="email" placeholder="Email Address" class="border-b-2 border-slate-200 p-3 md:col-span-1 outline-none font-bold text-sm" required />
+      <input type="text" placeholder="Phone Number" class="border-b-2 border-slate-200 p-3 md:col-span-1 outline-none font-bold text-sm" required />
+      
+      <div class="md:col-span-2 space-y-4 pt-2">
+        <label class="block font-black text-[10px] uppercase tracking-widest text-brand-accent">Site Location Details</label>
+        <input type="text" placeholder="Street Address" class="w-full border-b-2 border-slate-200 p-3 outline-none focus:border-brand-accent text-sm" />
+        <input type="text" placeholder="Street Address Line 2" class="w-full border-b-2 border-slate-200 p-3 outline-none focus:border-brand-accent text-sm" />
+        
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <input type="text" placeholder="City" class="border-b-2 border-slate-200 p-3 outline-none focus:border-brand-accent text-sm" />
+          <input type="text" placeholder="State / Province" class="border-b-2 border-slate-200 p-3 outline-none focus:border-brand-accent text-sm" />
+          <input type="text" placeholder="Postal / Zip Code" class="border-b-2 border-slate-200 p-3 outline-none focus:border-brand-accent font-bold text-sm" />
+        </div>
+      </div>
+
+      <div class="md:col-span-2 space-y-4 pt-4 border-t border-slate-100">
+        <label class="block font-black text-[10px] uppercase tracking-widest text-brand-accent">Project Requirements</label>
+        <select class="w-full border-b-2 border-slate-200 p-3 outline-none bg-white font-bold text-slate-700 text-sm cursor-pointer">
+          <option>Type of Work Required</option>
+          <option>Foundations & Footings</option>
+          <option>Drainage (Foul & Surface Water)</option>
+          <option>Concrete Bases & Slabs</option>
+          <option>Digger & Driver Hire (High Priority)</option>
+          <option>Aggregate Supply & Muck Away</option>
+        </select>
+        
+        <select class="w-full border-b-2 border-slate-200 p-3 outline-none bg-white font-bold text-slate-700 text-sm cursor-pointer">
+          <option>Timescale</option>
+          <option>ASAP</option>
+          <option>Within 1-2 Weeks</option>
+          <option>Within 1 Month</option>
+          <option>Planning Stage / Quote Only</option>
+        </select>
+
+        <textarea placeholder="Brief Description of Enquiry (e.g. Site access, dimensions...)" class="w-full border-2 border-slate-100 p-4 h-24 focus:border-brand-accent outline-none bg-slate-50 text-sm"></textarea>
+      </div>
+
+      <div class="md:col-span-2 p-4 border-2 border-dashed border-slate-200 bg-slate-50">
+        <label class="block font-black text-[10px] uppercase tracking-widest text-slate-400 mb-2">Upload Site Photos (Max 10MB Total)</label>
+        <input type="file" multiple class="text-xs block w-full text-slate-500 file:mr-4 file:py-2 file:px-4 file:border-0 file:bg-brand-deep file:text-white hover:file:bg-brand-accent cursor-pointer" />
+      </div>
+
+      <button type="submit" class="md:col-span-2 bg-brand-accent text-white font-black py-3 px-6 uppercase tracking-[0.15em] text-sm hover:bg-brand-deep transition-all shadow-[4px_4px_0px_#3d2512] active:translate-x-1 active:translate-y-1 active:shadow-none cursor-pointer mt-2">
+        Request Industrial Quote
+      </button>
+    </form>
+  </div>
+</div>
+
+<script>
+  // Robust Client-Side logic for closing the modal
+  const modal = document.getElementById('quoteModal');
+  const closeBtn = document.getElementById('closeQuoteBtn');
+  const backdrop = document.getElementById('modalBackdrop');
+
+  const closeModal = () => {
+    if (modal) {
+      modal.classList.add('hidden');
+      document.body.style.overflow = 'auto'; // Restore page scrolling
+    }
+  };
+
+  // Close when clicking the 'X'
+  closeBtn?.addEventListener('click', closeModal);
+  
+  // Close when clicking outside the form box
+  backdrop?.addEventListener('click', closeModal);
+</script>

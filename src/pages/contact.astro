@@ -1,0 +1,50 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ContactSection from '../components/ContactSection.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<Layout title="Contact Us | Warrens Groundworks">
+  
+  <section class="relative flex items-center justify-center pt-40 pb-24 md:pt-56 md:pb-40 overflow-hidden">
+    
+    <div class="absolute inset-0 z-0">
+      <img 
+        src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1920&q=80" 
+        alt="Planning a groundworks project" 
+        class="w-full h-full object-cover"
+      />
+    </div>
+
+    <div class="absolute inset-0 bg-brand-deep/80 backdrop-blur-[3px] z-10 mix-blend-multiply"></div>
+    <div class="absolute inset-0 bg-gradient-to-t from-slate-50 via-transparent to-transparent z-10"></div>
+
+    <div class="relative z-20 text-center px-4 hero-fade-up">
+      <h1 class="text-4xl md:text-6xl font-black text-white uppercase tracking-tighter mb-4">
+        Contact <span class="text-brand-accent">Us</span>
+      </h1>
+      <div class="w-16 h-1 bg-brand-accent mx-auto mb-6"></div>
+      <p class="text-base md:text-xl font-bold text-slate-300 max-w-2xl mx-auto drop-shadow-md">
+        Get in touch for a free, no-obligation quote on your next project.
+      </p>
+    </div>
+  </section>
+
+  <main class="bg-slate-50 -mt-8 relative z-20">
+    <ContactSection />
+  </main>
+
+  <Footer />
+
+</Layout>
+
+<style>
+  .hero-fade-up {
+    opacity: 0;
+    animation: fadeUp 1s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+  }
+  @keyframes fadeUp {
+    0% { opacity: 0; transform: translateY(30px); }
+    100% { opacity: 1; transform: translateY(0); }
+  }
+</style>
