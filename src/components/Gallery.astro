@@ -1,11 +1,11 @@
 ---
 const images = [
-  { src: "https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=800&q=80", alt: "Concrete foundation pouring" },
-  { src: "https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=800&q=80", alt: "Heavy excavator working on site" },
-  { src: "/images/gallery3.jpg", alt: "Warrens Groundworks project gallery 3" },
-  { src: "https://images.unsplash.com/photo-1580901368919-7738efb0f87e?auto=format&fit=crop&w=800&q=80", alt: "Mini digger trenching" },
-  { src: "/images/gallery5.jpg", alt: "Warrens Groundworks project gallery 5" },
-  { src: "/images/gallery6.jpg", alt: "Warrens Groundworks project gallery 6" }
+  { src: "/images/gallery1.jpeg", alt: "Driveway cleaning and restoration project" },
+  { src: "/images/gallery2.jpeg", alt: "Block paving repair and sealing" },
+  { src: "/images/gallery3.jpeg", alt: "Roof tile repair and moss removal" },
+  { src: "/images/gallery4.jpeg", alt: "Patio deep cleaning and revival" },
+  { src: "/images/gallery5.jpg", alt: "Decking pressure washing and treatment" },
+  { src: "/images/gallery6.jpg", alt: "Exterior property maintenance in Hull" }
 ];
 
 const icons = {
@@ -14,58 +14,44 @@ const icons = {
 };
 ---
 
-<section id="gallery" class="py-24 md:py-32 bg-slate-50 relative z-10 overflow-hidden">
+<section id="gallery" class="py-24 md:py-32 bg-white relative z-10 overflow-hidden">
   
   <div class="absolute inset-0 pointer-events-none z-0" style="mask-image: linear-gradient(to bottom, black 85%, transparent 100%); -webkit-mask-image: linear-gradient(to bottom, black 85%, transparent 100%);">
     <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
       <defs>
-        <pattern id="gallery-pattern" x="0" y="0" width="200" height="200" patternUnits="userSpaceOnUse">
-          <g stroke="#cbd5e1" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none">
-            <g transform="translate(20, 20) scale(1.4)">
-              <path d="M10 17h4V5H2v12h3"/><path d="M20 17h2v-6l-2-5h-6v11h2"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/>
-            </g>
-            <g transform="translate(80, 80) scale(1.3)">
-              <path d="M22 13v-2a2 2 0 0 0-2-2h-3l-2.5-3.5A2 2 0 0 0 12.8 5H8a2 2 0 0 0-2 2v6H2v6h20v-6z"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="19" r="2"/>
-            </g>
-            <g transform="translate(130, 140) scale(1.4)">
-              <rect x="2" y="16" width="14" height="4" rx="2" /><path d="M5 16v-6a2 2 0 0 1 2-2h3l2-4h3v12" /><path d="M15 10c2-2 4-2 6 0l-1 3c-1 2-3 2-3 2" /><path d="M20 13h2v2a1 1 0 0 1-1 1h-1z" />
-            </g>
-            <g transform="translate(30, 140) scale(1.2) rotate(45)">
-              <path d="M2 22v-5l5-5 5 5-5 5H2z"/><path d="M9.5 14.5L22 2"/>
-            </g>
-            <g transform="translate(140, 20) scale(1.1)">
-              <path d="M2 6l2 2 3 6h8l2-4H5"/><circle cx="17" cy="18" r="2"/><path d="M19 18h3M2 6h2"/>
-            </g>
-          </g>
+        <pattern id="clean-gallery-pattern" x="0" y="0" width="100" height="100" patternUnits="userSpaceOnUse">
+          <path d="M0 100 V 50 Q 25 25 50 50 T 100 50 V 100 z" fill="none" stroke="#f1f5f9" stroke-width="1" opacity="0.5"/>
+          <circle cx="50" cy="50" r="1.5" fill="#e2e8f0"/>
         </pattern>
       </defs>
-      <rect width="100%" height="100%" fill="url(#gallery-pattern)" />
+      <rect width="100%" height="100%" fill="url(#clean-gallery-pattern)" />
     </svg>
   </div>
 
   <div class="max-w-7xl mx-auto px-4 md:px-8 relative z-10">
     <div class="text-center mb-16 fade-up-element">
-      <h2 class="text-sm font-black uppercase tracking-[0.2em] text-brand-accent mb-2">Our Recent Work</h2>
+      <h2 class="text-sm font-black uppercase tracking-[0.2em] text-brand-primary mb-2">Our Recent Work</h2>
       <h3 class="text-4xl md:text-5xl font-black text-brand-deep uppercase tracking-tighter mb-6">
         Project <span class="text-brand-accent">Gallery</span>
       </h3>
-      <div class="w-24 h-2 bg-brand-accent mx-auto mb-6"></div>
+      <div class="w-24 h-2 bg-brand-primary mx-auto mb-6"></div>
       <p class="text-slate-500 font-bold max-w-2xl mx-auto md:text-lg">
-        A look at our heavy machinery in action and completed groundwork projects across Beds, Herts & Cambs.
+        See the transformative results of our driveway cleaning, block paving, and roof repair projects across Hull and Yorkshire.
       </p>
     </div>
 
     <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 md:gap-8">
       {images.map((img, index) => (
-        <div class={`relative aspect-[4/3] overflow-hidden group cursor-pointer bg-slate-200 border border-slate-300 shadow-[8px_8px_0px_#e2e8f0] hover:shadow-[12px_12px_0px_#99511d] hover:border-brand-accent transition-all duration-300 fade-up-element delay-${(index % 3) * 100 + 100}`}>
+        <div class={`relative aspect-[4/3] overflow-hidden group cursor-pointer bg-slate-100 border-2 border-slate-200 shadow-[8px_8px_0px_#e2e8f0] hover:shadow-[12px_12px_0px_#0073e6] hover:border-brand-primary transition-all duration-300 fade-up-element delay-${(index % 3) * 100 + 100}`}>
           <img 
             src={img.src} 
             alt={img.alt} 
             class="gallery-img w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
             data-full-src={img.src} 
+            loading="lazy"
           />
-          <div class="absolute inset-0 bg-brand-deep/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-            <div class="text-white transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
+          <div class="absolute inset-0 bg-brand-deep/70 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+            <div class="text-brand-accent transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
               <Fragment set:html={icons.zoom} />
             </div>
           </div>
@@ -74,7 +60,7 @@ const icons = {
     </div>
   </div>
 
-  <div id="galleryLightbox" class="fixed inset-0 z-[100] bg-slate-900/95 backdrop-blur-md hidden flex items-center justify-center opacity-0 transition-opacity duration-300">
+  <div id="galleryLightbox" class="fixed inset-0 z-[100] bg-brand-deep/95 backdrop-blur-md hidden flex items-center justify-center opacity-0 transition-opacity duration-300">
     <button id="closeLightboxBtn" class="absolute top-6 right-6 text-white hover:text-brand-accent transition-colors z-[110] cursor-pointer">
       <Fragment set:html={icons.close} />
     </button>

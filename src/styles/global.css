@@ -1,9 +1,18 @@
 @import "tailwindcss";
 
 @theme {
-  --color-brand-deep: #3d2512;
-  --color-brand-accent: #c25d15;
-  --color-construction-gray: #334155;
+  /* The deep, heavy outline color from the logo (great for dark sections/footers) */
+  --color-brand-deep: #0f172a; 
+  
+  /* The vibrant water-blue from the "DRIVE" text */
+  --color-brand-primary: #0073e6; 
+  
+  /* The energetic yellow/gold from the "REVIVE" text */
+  --color-brand-accent: #ffcc00; 
+  
+  /* A crisp gray for body text and professional spacing */
+  --color-clean-gray: #475569; 
+  
   --font-display: "Montserrat", sans-serif;
 }
 

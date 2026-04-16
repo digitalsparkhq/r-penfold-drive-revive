@@ -1,17 +1,17 @@
 ---
 const pathname = new URL(Astro.url).pathname;
-const currentPath = pathname.slice(1);
+// This safely removes leading and trailing slashes so '/' and '/contact/' become '' and 'contact'
+const currentPath = pathname.replace(/^\/|\/$/g, '');
 
 const navItems = [
-  { name: 'Hero', href: '/#' },
+  { name: 'Home', href: '/#' },
   { name: 'Services', href: '/#services' },
   { name: 'Gallery', href: '/#gallery' },
-  { name: 'Reviews', href: '/#reviews' },
   { name: 'About Us', href: '/#about' },
   { name: 'Contact Us', href: '/contact' },
 ];
 
-// Optimized SVGs (Direct Paths)
+// Optimized SVGs
 const icons = {
   phone: `<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l2.18-2.18a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>`,
   mail: `<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>`,
@@ -24,24 +24,24 @@ const icons = {
 ---
 
 <header class="relative w-full z-50">
-  <div class="bg-brand-deep text-white py-4 px-4 md:px-8 border-b border-white/5">
+  <div class="bg-brand-deep text-white py-4 px-4 md:px-8 border-b border-brand-primary">
     <div class="max-w-7xl mx-auto flex justify-between items-center text-xs md:text-sm font-medium tracking-wide">
       <div class="flex gap-8 items-center">
-        <a href="tel:07825812433" class="flex items-center gap-2 hover:text-brand-accent transition-colors cursor-pointer">
-          <span class="text-brand-accent flex" set:html={icons.phone} /> 07825 812433
+        <a href="tel:07785689946" class="flex items-center gap-2 hover:text-brand-accent transition-colors cursor-pointer">
+          <span class="text-brand-primary flex" set:html={icons.phone} /> 07785 689946
         </a>
-        <a href="mailto:info@warrensgroundworks.com" class="hidden sm:flex items-center gap-2 hover:text-brand-accent transition-colors cursor-pointer">
-          <span class="text-brand-accent flex" set:html={icons.mail} /> Info@warrensgroundworks.com
+        <a href="mailto:penfoldrobert3@gmail.com" class="hidden sm:flex items-center gap-2 hover:text-brand-accent transition-colors cursor-pointer">
+          <span class="text-brand-primary flex" set:html={icons.mail} /> penfoldrobert3@gmail.com
         </a>
         <span class="hidden lg:flex items-center gap-2 text-white">
-          <span class="text-brand-accent flex" set:html={icons.mapPin} /> Serving Beds, Herts & Cambs
+          <span class="text-brand-primary flex" set:html={icons.mapPin} /> Serving Hull, Doncaster & Yorkshire
         </span>
       </div>
       <div class="flex gap-5 items-center">
-        <a href="https://www.facebook.com/people/Warrens-Groundworks-Aggregates/61587535145720/" target="_blank" class="hover:text-brand-accent transition-all cursor-pointer">
+        <a href="https://www.facebook.com/people/R-Penfold-Drive-revive/61584586783031/" target="_blank" class="hover:text-brand-accent transition-all cursor-pointer">
           <Fragment set:html={icons.facebook} />
         </a>
-        <a href="https://wa.me/447825812433" target="_blank" class="hover:text-brand-accent transition-all cursor-pointer text-white">
+        <a href="https://wa.me/447785689946" target="_blank" class="hover:text-brand-accent transition-all cursor-pointer text-white">
           <Fragment set:html={icons.whatsapp} />
         </a>
       </div>
@@ -51,24 +51,30 @@ const icons = {
   <nav class="bg-white/98 shadow-xl px-4 md:px-8">
     <div class="max-w-7xl mx-auto flex justify-between items-center h-24 md:h-28">
       <a href="/" class="h-16 md:h-22 transition-transform hover:scale-105 cursor-pointer">
-        <img src="images/logo.png" alt="Warrens Logo" class="h-full w-auto object-contain" />
+        <img src="/images/logo.png" alt="R Penfold Drive Revive Logo" class="h-full w-auto object-contain" />
       </a>
 
       <div class="hidden lg:flex items-center gap-10">
         <ul class="flex gap-8">
-          {navItems.map(item => (
-            <li>
-              <a href={item.href} class={`text-xs font-black uppercase tracking-[0.15em] transition-all py-2 border-b-2 cursor-pointer
-                ${(currentPath === item.href.replace('/', '') || (currentPath === '' && item.name === 'Hero')) 
-                  ? 'text-brand-deep border-brand-accent' : 'text-slate-500 border-transparent hover:text-brand-deep'}`}>
-                {item.name}
-              </a>
-            </li>
-          ))}
+          {navItems.map(item => {
+            // Check if this item is the currently active page
+            const isItemActive = (item.name === 'Home' && currentPath === '') || 
+                                 (item.href.replace(/^\/|\/$/g, '') === currentPath && currentPath !== '');
+            return (
+              <li>
+                <a href={item.href} class={`text-xs font-black uppercase tracking-[0.15em] transition-all py-2 border-b-2 cursor-pointer
+                  ${isItemActive 
+                    ? 'text-brand-primary border-brand-primary' 
+                    : 'text-slate-800 border-transparent hover:text-brand-primary hover:border-brand-primary'}`}>
+                  {item.name}
+                </a>
+              </li>
+            )
+          })}
         </ul>
         <button 
           id="navQuoteBtn"
-          class="bg-brand-accent text-white px-8 py-4 font-black uppercase text-xs tracking-widest hover:bg-brand-deep transition-all shadow-[6px_6px_0px_#3d2512] cursor-pointer"
+          class="bg-brand-accent text-brand-deep px-8 py-4 font-black uppercase text-xs tracking-widest hover:bg-brand-primary hover:text-white transition-all shadow-[6px_6px_0px_#0f172a] cursor-pointer"
         >
           Get Quote
         </button>
@@ -82,7 +88,7 @@ const icons = {
 
   <div id="mobileMenuOverlay" class="fixed inset-0 bg-brand-deep/80 backdrop-blur-sm z-[60] hidden opacity-0 transition-opacity duration-300"></div>
 
-  <div id="mobileMenu" class="fixed inset-y-0 right-0 w-[80vw] max-w-sm bg-brand-deep text-white shadow-2xl z-[70] transform translate-x-full transition-transform duration-300 flex flex-col border-l-4 border-brand-accent">
+  <div id="mobileMenu" class="fixed inset-y-0 right-0 w-[80vw] max-w-sm bg-brand-deep text-white shadow-2xl z-[70] transform translate-x-full transition-transform duration-300 flex flex-col border-l-4 border-brand-primary">
     <div class="p-6 flex justify-between items-center border-b border-white/10">
       <span class="text-xl font-black uppercase tracking-widest italic">Menu</span>
       <button id="closeMenuBtn" class="text-slate-400 hover:text-brand-accent transition-colors cursor-pointer">
@@ -91,15 +97,23 @@ const icons = {
     </div>
     
     <ul class="flex flex-col p-6 gap-6 overflow-y-auto">
-      {navItems.map(item => (
-        <li>
-          <a href={item.href} class="mobile-nav-link block text-lg font-bold uppercase tracking-widest hover:text-brand-accent border-b border-white/5 pb-2">
-            {item.name}
-          </a>
-        </li>
-      ))}
+      {navItems.map(item => {
+        // Apply the same active check logic to mobile
+        const isItemActive = (item.name === 'Home' && currentPath === '') || 
+                             (item.href.replace(/^\/|\/$/g, '') === currentPath && currentPath !== '');
+        return (
+          <li>
+            <a href={item.href} class={`mobile-nav-link block text-lg font-bold uppercase tracking-widest pb-2 border-b transition-colors
+              ${isItemActive 
+                ? 'text-brand-primary border-brand-primary' 
+                : 'text-white border-white/5 hover:text-brand-primary hover:border-brand-primary'}`}>
+              {item.name}
+            </a>
+          </li>
+        )
+      })}
       <li class="mt-4">
-        <button id="mobileQuoteBtn" class="w-full bg-brand-accent text-white p-5 font-black uppercase tracking-widest text-sm shadow-[4px_4px_0px_#2a180b] hover:shadow-none hover:translate-x-1 hover:translate-y-1 transition-all">
+        <button id="mobileQuoteBtn" class="w-full bg-brand-accent text-brand-deep p-5 font-black uppercase tracking-widest text-sm shadow-[4px_4px_0px_#0073e6] hover:shadow-none hover:translate-x-1 hover:translate-y-1 transition-all">
           Get a Quote
         </button>
       </li>
@@ -108,48 +122,42 @@ const icons = {
 </header>
 
 <script>
-  // Desktop Quote Button
-  const navQuoteBtn = document.getElementById('navQuoteBtn');
-  navQuoteBtn?.addEventListener('click', () => {
+  const openQuoteModal = () => {
     const modal = document.getElementById('quoteModal');
     if (modal) {
       modal.classList.remove('hidden');
       document.body.style.overflow = 'hidden';
     }
-  });
+  };
 
-  // Mobile Slide-Out Menu Elements
+  const navQuoteBtn = document.getElementById('navQuoteBtn');
+  navQuoteBtn?.addEventListener('click', openQuoteModal);
+
   const menuBtn = document.getElementById('mobileMenuBtn');
   const closeMenuBtn = document.getElementById('closeMenuBtn');
   const mobileMenu = document.getElementById('mobileMenu');
   const overlay = document.getElementById('mobileMenuOverlay');
   const mobileLinks = document.querySelectorAll('.mobile-nav-link');
 
-  // Open the sidebar
   const openMenu = () => {
     if (overlay && mobileMenu) {
       overlay.classList.remove('hidden');
-      // A tiny delay ensures the CSS transition triggers properly after removing 'hidden'
       requestAnimationFrame(() => {
         overlay.classList.remove('opacity-0');
         mobileMenu.classList.remove('translate-x-full');
       });
-      document.body.style.overflow = 'hidden'; // Stop the page from scrolling underneath
+      document.body.style.overflow = 'hidden';
     }
   };
 
-  // Close the sidebar
   const closeMenu = () => {
     if (overlay && mobileMenu) {
       overlay.classList.add('opacity-0');
       mobileMenu.classList.add('translate-x-full');
-      
-      // Wait for the slide animation to finish before hiding the overlay completely
       setTimeout(() => {
         overlay.classList.add('hidden');
       }, 300);
       
-      // Only restore scrolling if the Quote Modal isn't open
       const quoteModal = document.getElementById('quoteModal');
       if (!quoteModal || quoteModal.classList.contains('hidden')) {
         document.body.style.overflow = 'auto';
@@ -157,28 +165,14 @@ const icons = {
     }
   };
 
-  // Event Listeners for Mobile Menu
   menuBtn?.addEventListener('click', openMenu);
   closeMenuBtn?.addEventListener('click', closeMenu);
   overlay?.addEventListener('click', closeMenu);
+  mobileLinks.forEach(link => link.addEventListener('click', closeMenu));
 
-  // Close menu automatically when clicking any link
-  mobileLinks.forEach(link => {
-    link.addEventListener('click', closeMenu);
-  });
-
-  // Handle Mobile Quote Button inside Sidebar
   const mobileQuoteBtn = document.getElementById('mobileQuoteBtn');
   mobileQuoteBtn?.addEventListener('click', () => {
-    closeMenu(); // Slide the menu away first
-    
-    // Then open the modal
-    setTimeout(() => {
-      const modal = document.getElementById('quoteModal');
-      if (modal) {
-        modal.classList.remove('hidden');
-        document.body.style.overflow = 'hidden';
-      }
-    }, 150); // slight delay to feel smoother
+    closeMenu();
+    setTimeout(openQuoteModal, 150);
   });
 </script>

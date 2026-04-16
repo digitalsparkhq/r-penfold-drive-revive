@@ -3,20 +3,19 @@ import Layout from '../layouts/Layout.astro';
 import Hero from '../components/Hero.astro';
 import Services from '../components/Services.astro';
 import About from '../components/About.astro';
-import Reviews from '../components/Reviews.astro';
+import CTA from '../components/CTA.astro';
 import Gallery from '../components/Gallery.astro';
 import Footer from '../components/Footer.astro';
-// We will import Services, Gallery, etc., here later as we build them
 ---
 
-<Layout title="Expert Groundworks & Excavation | Beds, Herts & Cambs">
-	<main>
+<Layout title="Expert Driveway & Roof Revival in Hull | R Penfold Drive Revive">
+  <main>
     <Hero />
-	<Services />
-	<About />
-	<Reviews />
-	<Gallery />
-	<Footer />
-	{/* Future components like Gallery, Testimonials, Contact Form will go here */}
-</main>
+    <Services />
+    <About />
+    <CTA />
+    <Gallery />
+  </main>
+  
+  <Footer />
 </Layout>
